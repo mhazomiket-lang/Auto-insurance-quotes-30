@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveShield — Auto Insurance Built for Americans</title>
+<meta name="description" content="Compare top-rated auto insurance plans from 50+ U.S. carriers. Save up to $847/year in under 2 minutes. Free quotes, no commitment. U.S. residents only.">
+<meta property="og:title" content="DriveShield — Save on Auto Insurance">
+<meta property="og:description" content="Compare 50+ carriers. Save up to $847/year. Free quotes for U.S. residents.">
+<meta property="og:image" content="logo.svg">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D0251A;
+    --red-deep: #9A1810;
+    --navy: #0A1628;
+    --navy-mid: #122040;
+    --cream: #F5F0E8;
+    --gold: #E8B84B;
+    --white: #FFFFFF;
+    --gray: #8A9AB0;
+    --light: #EEF2F7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 5%;
+    background: rgba(10,22,40,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { height: 38px; width: auto; display: block; }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-deep); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(208,37,26,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(232,184,75,0.08) 0%, transparent 60%),
+      linear-gradient(145deg, #0A1628 0%, #122040 60%, #0A1628 100%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -55deg, transparent, transparent 40px,
+      rgba(255,255,255,0.012) 40px, rgba(255,255,255,0.012) 41px
+    );
+  }
+  .road-line {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%; overflow: hidden; pointer-events: none;
+  }
+  .road-line::before {
+    content: '';
+    position: absolute; right: 8%; top: 0; bottom: 0; width: 4px;
+    background: repeating-linear-gradient(
+      to bottom, var(--gold) 0px, var(--gold) 40px,
+      transparent 40px, transparent 80px
+    );
+    opacity: 0.35;
+    animation: dashDown 1.5s linear infinite;
+  }
+  @keyframes dashDown {
+    from { background-position: 0 0; }
+    to { background-position: 0 80px; }
+  }
+  .car-silhouette {
+    position: absolute; right: -2%; bottom: 8%;
+    width: 52%; max-width: 700px;
+    opacity: 0.13; filter: blur(0.5px);
+    pointer-events: none;
+    animation: floatCar 6s ease-in-out infinite;
+  }
+  @keyframes floatCar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,184,75,0.12);
+    border: 1px solid rgba(232,184,75,0.4);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    line-height: 0.95; letter-spacing: 1px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em { font-style: normal; color: var(--red); display: block; }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.65; max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 600; }
+  .hero-cta-group {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--red); color: var(--white);
+    padding: 16px 36px; border-radius: 4px;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.5px;
+    text-decoration: none; transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(208,37,26,0.4);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(208,37,26,0.55); }
+  .btn-primary:hover::after { opacity: 1; }
+  .trust-note {
+    font-size: 0.82rem; color: var(--gray);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .trust-note::before { content: '🔒'; font-size: 0.9rem; }
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-top: 64px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--gold); line-height: 1;
+    transition: transform 0.3s;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: var(--gray);
+    letter-spacing: 1px; text-transform: uppercase; margin-top: 4px;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TICKER ── */
+  .ticker { background: var(--red); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: tickerScroll 28s linear infinite; }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0 32px;
+  }
+  .ticker-item::after { content: '★'; opacity: 0.6; }
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── QUOTE FORM ── */
+  .quote-section {
+    background: var(--cream); color: var(--navy);
+    padding: 90px 5%; position: relative; overflow: hidden;
+  }
+  .quote-section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  }
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1; color: var(--navy); margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 1rem; color: #4A5568; max-width: 500px;
+    line-height: 1.6; margin-bottom: 48px;
+  }
+  .form-card {
+    background: var(--white); border-radius: 12px; padding: 40px;
+    max-width: 640px;
+    box-shadow: 0 20px 60px rgba(10,22,40,0.12);
+    border: 1px solid rgba(10,22,40,0.07);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media(max-width:540px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; color: #4A5568;
+  }
+  input, select {
+    padding: 12px 14px; border: 1.5px solid #E2E8F0; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--navy);
+    background: #FAFAFA; transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none; appearance: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--red); box-shadow: 0 0 0 3px rgba(208,37,26,0.1);
+    background: var(--white);
+  }
+  .form-submit {
+    width: 100%; background: var(--red); color: var(--white);
+    border: none; padding: 16px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    font-weight: 700; letter-spacing: 0.5px; cursor: pointer;
+    margin-top: 8px; transition: all 0.25s;
+    box-shadow: 0 6px 24px rgba(208,37,26,0.35);
+  }
+  .form-submit:hover { background: var(--red-deep); transform: translateY(-2px); }
+  .form-disclaimer { font-size: 0.72rem; color: #94A3B8; text-align: center; margin-top: 14px; line-height: 1.5; }
+  .us-only-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 4px;
+    padding: 8px 14px; font-size: 0.78rem; font-weight: 600;
+    color: #1D4ED8; margin-bottom: 28px;
+  }
+
+  /* ── FEATURES ── */
+  .features { padding: 90px 5%; background: var(--navy); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px; margin-top: 56px;
+  }
+  .feat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 32px 28px;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .feat-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.07); border-color: rgba(208,37,26,0.4); }
+  .feat-icon { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+  .feat-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 10px; }
+  .feat-desc { font-size: 0.88rem; color: rgba(255,255,255,0.58); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: #0D1E36; padding: 90px 5%; position: relative; overflow: hidden; }
+  .how::after {
+    content: ''; position: absolute; right: -100px; top: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(208,37,26,0.1), transparent 70%);
+    pointer-events: none;
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; margin-top: 56px; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 36px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, var(--red), var(--gold)); z-index: 0;
+  }
+  @media(max-width:700px) { .steps::before { display: none; } .steps { gap: 32px; } }
+  .step { position: relative; text-align: center; padding: 0 24px; z-index: 1; }
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--red); color: var(--white);
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px;
+    border: 4px solid #0D1E36; box-shadow: 0 0 0 3px var(--red);
+  }
+  .step h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 1px; margin-bottom: 8px; }
+  .step p { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); color: var(--navy); padding: 90px 5%; }
+  .testimonials .section-title { color: var(--navy); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .testi-card {
+    background: var(--white); border-radius: 10px; padding: 28px;
+    box-shadow: 0 4px 20px rgba(10,22,40,0.08); border-left: 4px solid var(--red);
+    transition: transform 0.2s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+  .testi-text { font-size: 0.92rem; color: #4A5568; line-height: 1.65; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--navy));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--white); flex-shrink: 0;
+  }
+  .testi-name { font-weight: 700; font-size: 0.88rem; color: var(--navy); }
+  .testi-loc { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--red-deep) 0%, var(--red) 60%, #E83B2E 100%);
+    padding: 80px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px,
+      transparent 1px, transparent 24px
+    );
+  }
+  .cta-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: 1px;
+    margin-bottom: 16px; position: relative;
+  }
+  .cta-banner p {
+    font-size: 1.05rem; opacity: 0.88; max-width: 480px;
+    margin: 0 auto 36px; line-height: 1.6; position: relative;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); color: var(--red);
+    padding: 16px 40px; border-radius: 4px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: all 0.25s; position: relative;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E1A; padding: 50px 5% 100px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px;
+  }
+  .footer-logo { height: 34px; width: auto; display: block; margin-bottom: 10px; }
+  .footer-tagline { font-size: 0.84rem; color: var(--gray); line-height: 1.6; max-width: 280px; }
+  .footer-links h4 { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── STICKY BAR ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 5%;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    z-index: 99; box-shadow: 0 -8px 30px rgba(0,0,0,0.3);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .sticky-bar.visible { opacity: 1; pointer-events: all; }
+  .sticky-text { font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+  .sticky-text strong { color: var(--gold); }
+  .sticky-btn {
+    background: var(--red); color: var(--white);
+    padding: 10px 28px; border-radius: 4px; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0; transition: background 0.2s;
+  }
+  .sticky-btn:hover { background: var(--red-deep); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px) {
+    .hero { padding-top: 100px; }
+    .car-silhouette { width: 90%; right: -10%; opacity: 0.07; }
+    .form-card { padding: 28px 20px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .footer-top { flex-direction: column; }
+    .sticky-text { display: none; }
+    .sticky-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#"><img class="nav-logo" src="logo.svg" alt="DriveShield Auto Insurance"></a>
+  <a class="nav-cta" href="https://afflat3d2.com/trk/lnk/9EFC6473-357F-490D-848A-F51BDAE388E8/?o=22134&c=918277&a=599747&k=6B7DE36D0869B3E6A9492E8D94A6F1CA&l=22980&s1=mikemhazo" target="_blank" rel="noopener">Get My Free Quote →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="road-line"></div>
+  <svg class="car-silhouette" viewBox="0 0 800 340" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M760 230 L740 230 L730 200 C710 140 680 100 620 85 L540 70 C510 65 480 58 450 55 L380 50 C340 48 310 55 280 70 L220 95 C190 108 165 125 150 150 L130 190 L80 200 L60 205 L40 230 L760 230 Z"/>
+    <circle cx="190" cy="250" r="45" fill="none" stroke="white" stroke-width="12"/>
+    <circle cx="190" cy="250" r="20"/>
+    <circle cx="610" cy="250" r="45" fill="none" stroke="white" stroke-width="12"/>
+    <circle cx="610" cy="250" r="20"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">🇺🇸 Exclusive to U.S. Residents</div>
+    <h1>Drive Bold.<br><em>Stay Protected.</em></h1>
+    <p class="hero-sub">Compare top-rated auto insurance plans from leading U.S. carriers. <strong>Save up to $847/year</strong> in under 2 minutes — no commitment required.</p>
+    <div class="hero-cta-group">
+      <a href="https://afflat3d2.com/trk/lnk/9EFC6473-357F-490D-848A-F51BDAE388E8/?o=22134&c=918277&a=599747&k=6B7DE36D0869B3E6A9492E8D94A6F1CA&l=22980&s1=mikemhazo" class="btn-primary" target="_blank" rel="noopener">🚗 Compare Free Quotes</a>
+      <span class="trust-note">No spam. No commitment.</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Top Carriers</div></div>
+      <div class="stat-item"><div class="stat-num">$847</div><div class="stat-label">Avg. Annual Savings</div></div>
+      <div class="stat-item"><div class="stat-num">2 Min</div><div class="stat-label">To Get Quotes</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Free & Secure</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Free Instant Quotes</span>
+    <span class="ticker-item">No Credit Check Required</span>
+    <span class="ticker-item">Compare 50+ Carriers</span>
+    <span class="ticker-item">Liability · Collision · Comprehensive</span>
+    <span class="ticker-item">Cancel Anytime</span>
+    <span class="ticker-item">Licensed U.S. Agents</span>
+    <span class="ticker-item">Free Instant Quotes</span>
+    <span class="ticker-item">No Credit Check Required</span>
+    <span class="ticker-item">Compare 50+ Carriers</span>
+    <span class="ticker-item">Liability · Collision · Comprehensive</span>
+    <span class="ticker-item">Cancel Anytime</span>
+    <span class="ticker-item">Licensed U.S. Agents</span>
+  </div>
+</div>
+
+<!-- QUOTE FORM -->
+<section class="quote-section">
+  <div class="section-label">Start Saving Today</div>
+  <h2 class="section-title">Your Free Quote<br>Starts Here</h2>
+  <p class="section-sub">Fill in a few quick details and instantly compare personalized rates from America's top insurers.</p>
+  <div class="us-only-badge">🇺🇸 Available for U.S. Residents Only</div>
+  <div class="form-card">
+    <div class="form-row">
+      <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="John"></div>
+      <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Smith"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="zip">ZIP Code</label><input type="text" id="zip" placeholder="10001" maxlength="5"></div>
+      <div class="form-group">
+        <label for="state">State</label>
+        <select id="state">
+          <option value="">Select State</option>
+          <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option>
+          <option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option>
+          <option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option>
+          <option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+          <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option>
+          <option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+          <option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option>
+          <option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+          <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option>
+          <option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="vehicle">Vehicle Year</label>
+        <select id="vehicle">
+          <option value="">Select Year</option>
+          <option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option>
+          <option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option>
+          <option>2015 or older</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="coverage">Coverage Type</label>
+        <select id="coverage">
+          <option value="">Select Type</option>
+          <option>Liability Only</option>
+          <option>Full Coverage</option>
+          <option>Comprehensive</option>
+          <option>Not Sure — Help Me</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group full"><label for="email">Email Address</label><input type="email" id="email" placeholder="john@example.com"></div>
+    </div>
+    <a href="https://afflat3d2.com/trk/lnk/9EFC6473-357F-490D-848A-F51BDAE388E8/?o=22134&c=918277&a=599747&k=6B7DE36D0869B3E6A9492E8D94A6F1CA&l=22980&s1=mikemhazo" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+      <button class="form-submit" type="button">🔍 Show My Free Quotes Now</button>
+    </a>
+    <div class="form-disclaimer">By continuing you agree to our Terms &amp; Privacy Policy. No obligation to purchase. U.S. residents only.</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-label">Why DriveShield</div>
+  <h2 class="section-title" style="color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;">Coverage That Puts<br>America First</h2>
+  <div class="features-grid">
+    <div class="feat-card"><span class="feat-icon">⚡</span><div class="feat-title">Instant Comparison</div><p class="feat-desc">Compare live rates from 50+ A-rated U.S. insurers side-by-side in under 2 minutes. Real numbers, zero runaround.</p></div>
+    <div class="feat-card"><span class="feat-icon">💰</span><div class="feat-title">Guaranteed Savings</div><p class="feat-desc">Our customers save an average of $847/year by switching. We match you with the lowest rate for your exact profile.</p></div>
+    <div class="feat-card"><span class="feat-icon">🛡️</span><div class="feat-title">Full Coverage Options</div><p class="feat-desc">Liability, collision, comprehensive, uninsured motorist — we cover every road, every state, every situation.</p></div>
+    <div class="feat-card"><span class="feat-icon">🔒</span><div class="feat-title">100% Secure & Private</div><p class="feat-desc">Your data is encrypted and never sold. We're licensed in all 50 states and compliant with all U.S. privacy laws.</p></div>
+    <div class="feat-card"><span class="feat-icon">📞</span><div class="feat-title">U.S.-Based Support</div><p class="feat-desc">Real American agents available 7 days a week. No overseas call centers — just knowledgeable locals who get you.</p></div>
+    <div class="feat-card"><span class="feat-icon">🗺️</span><div class="feat-title">All 50 States</div><p class="feat-desc">From California freeways to Texas back roads — our network covers every state with competitive, localized pricing.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title" style="color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;">3 Steps to Better Coverage</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Enter Your Info</h3><p>Share your ZIP, vehicle details, and current coverage in about 90 seconds. No SSN needed.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Compare Quotes</h3><p>Instantly see side-by-side rates from top carriers — sorted from lowest to highest price.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Switch & Save</h3><p>Pick your plan, complete enrollment online, and start saving immediately. Cancel anytime.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Real Reviews</div>
+  <h2 class="section-title">Americans Love DriveShield</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Switched from my old provider and cut my premium by $112/month. The whole thing took less than 5 minutes. Wish I'd done this years ago."</p>
+      <div class="testi-author"><div class="testi-avatar">MR</div><div><div class="testi-name">Marcus R.</div><div class="testi-loc">Houston, TX</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I was skeptical at first but the quotes were real — same coverage for $74 less per month. DriveShield actually found me a better deal than I expected."</p>
+      <div class="testi-author"><div class="testi-avatar">SL</div><div><div class="testi-name">Sarah L.</div><div class="testi-loc">Orlando, FL</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Easy, fast, and no spam calls afterward. Got 8 different quotes and picked the one that fit my budget. Great experience from start to finish."</p>
+      <div class="testi-author"><div class="testi-avatar">DK</div><div><div class="testi-name">Derek K.</div><div class="testi-loc">Chicago, IL</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Stop Overpaying.<br>Start Today.</h2>
+  <p>Join over 2 million Americans who found better coverage for less. Your free quote takes 2 minutes.</p>
+  <a class="btn-white" href="https://afflat3d2.com/trk/lnk/9EFC6473-357F-490D-848A-F51BDAE388E8/?o=22134&c=918277&a=599747&k=6B7DE36D0869B3E6A9492E8D94A6F1CA&l=22980&s1=mikemhazo" target="_blank" rel="noopener">🇺🇸 Get My Free Quote Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo" src="logo.svg" alt="DriveShield Auto Insurance">
+      <p class="footer-tagline">Helping Americans find better auto insurance at lower rates since 2018. Licensed in all 50 states.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Coverage</h4>
+      <ul>
+        <li><a href="#">Liability Insurance</a></li>
+        <li><a href="#">Full Coverage</a></li>
+        <li><a href="#">Comprehensive</a></li>
+        <li><a href="#">Uninsured Motorist</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 DriveShield Insurance Services. All rights reserved. 🇺🇸 U.S. Residents Only.</span>
+    <span class="footer-copy">Rates vary by location, vehicle, and driving record.</span>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-text">🇺🇸 <strong>Limited Time:</strong> Compare rates from 50+ carriers — free, no obligation</div>
+  <a class="sticky-btn" href="https://afflat3d2.com/trk/lnk/9EFC6473-357F-490D-848A-F51BDAE388E8/?o=22134&c=918277&a=599747&k=6B7DE36D0869B3E6A9492E8D94A6F1CA&l=22980&s1=mikemhazo" target="_blank" rel="noopener">Get Free Quote →</a>
+</div>
+
+<script>
+  // Sticky bar on scroll
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    stickyBar.classList.toggle('visible', window.scrollY > 300);
+  });
+  // Stat pulse on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.transform = 'scale(1.1)';
+        setTimeout(() => e.target.style.transform = '', 300);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num').forEach(n => observer.observe(n));
+</script>
+
+</body>
+</html>
